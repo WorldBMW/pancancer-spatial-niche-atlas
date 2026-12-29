@@ -45,6 +45,8 @@ def main() -> int:
     ap.add_argument("--tag", default=None)
     ap.add_argument("--focus-cancer", default="BRCA")
     ap.add_argument("--focus-label", default="TNBC", help="报告中使用的重点瘤种名称")
+    ap.add_argument("--exclude-sample", action="append", default=[],
+                    help="从重点癌种中剔除的样本（可重复给出）；用于亚型未确认、不能计入该亚型的样本")
     args = ap.parse_args()
 
     config, log = bootstrap("07_tnbc_deepdive")
@@ -82,6 +84,12 @@ def main() -> int:
 
     state_cols = [c for c in ann.canonical_states() if c in atlas.columns]
     focus_niches = atlas[atlas["cancer"] == focus]
+    excluded = [s for s in args.exclude_sample]
+    if excluded:
+        n_before = int(focus_niches["sample"].nunique())
+        focus_niches = focus_niches[~focus_niches["sample"].isin(set(excluded))]
+        log.info("按 --exclude-sample 剔除 %d 个样本，重点癌种样本 %d → %d（剔除：%s）",
+                 len(excluded), n_before, focus_niches["sample"].nunique(), ", ".join(excluded))
     other_niches = atlas[atlas["cancer"] != focus]
     log.info("%s 候选生态位 %d 个（%d 个样本）；其他癌种 %d 个（%d 个癌种）",
              args.focus_label, len(focus_niches), focus_niches["sample"].nunique(),
@@ -152,7 +160,14 @@ def main() -> int:
         share = pd.read_csv(share_path, sep="\t", index_col=0)
         if focus in share.index and len(share.index) > 1:
             others = share.drop(index=focus).mean(axis=0)
-            delta = pd.DataFrame({"focus": share.loc[focus], "others_mean": others})
+            if excluded:
+                # 剔除后按剩余样本在生态位层面重算重点癌种的型份额
+                recomputed = pd.crosstab(focus_niches["niche_type"], focus_niches["cancer"],
+                                         normalize="columns")
+                focus_share = recomputed.iloc[:, 0].reindex(share.columns).fillna(0.0)
+            else:
+                focus_share = share.loc[focus]
+            delta = pd.DataFrame({"focus": focus_share, "others_mean": others})
             delta["delta"] = delta["focus"] - delta["others_mean"]
             delta.sort_values("delta", ascending=False).to_csv(
                 tables_dir / ("tnbc_share_delta_%s.tsv" % tag), sep="\t")
@@ -167,7 +182,9 @@ def main() -> int:
 
     record_run(config.log_dir(), "07_tnbc_deepdive",
                {"tag": tag, "focus_cancer": focus, "n_focus_niches": int(len(focus_niches)),
-                "n_focus_samples": int(n_focus), "n_other_niches": int(len(other_niches)),
+                "n_focus_samples": int(focus_niches["sample"].nunique()),
+                "excluded_samples": excluded,
+                "n_other_niches": int(len(other_niches)),
                 "n_other_samples": int(n_other),
                 "enriched_types": special["niche_type"].astype(str).tolist() if not special.empty else []})
     return 0

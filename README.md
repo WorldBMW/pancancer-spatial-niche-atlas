@@ -57,7 +57,7 @@ Raw data are downloaded by `scripts/01_fetch_data.py`; nothing restricted is red
 | 04 | `04_niche_atlas.py` | 776 niches, 6 niche types, composition prototypes |
 | 05 | `05_conservation_analysis.py` | cosine conservation, four null models, leave-one-cancer-out |
 | 06 | `06_communication_compare.py` | ligand-receptor axis comparison |
-| 07 | `07_tnbc_deepdive.py` | niche enrichment in TNBC versus other samples |
+| 07 | `07_tnbc_deepdive.py --exclude-sample 10x_xenium_breast_rep1_xenium_sample` | niche enrichment in 7 receptor-confirmed TNBC samples versus the other cancers; the Xenium breast sample without documented receptor status is excluded from the TNBC group |
 | 08 | `08_survival_response.py` | 21-gene score, LASSO-Cox, incremental value, ICB response |
 | 09 | `09_figures.py` | manuscript figures |
 | 10 | `10_decision_curve.py` | decision-curve net benefit at 5 years (METABRIC) and for ICB response |
