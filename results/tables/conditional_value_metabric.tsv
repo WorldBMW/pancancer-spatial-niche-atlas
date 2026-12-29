@@ -1,0 +1,11 @@
+condition	stratum	n	events	c_clinical	c_full	delta_c	ci_low	ci_high	interaction_p	q_value
+immune-high vs low	low	704	392	0.6359	0.64	0.0041	-0.0049	0.0118	0.2887	0.5059
+immune-high vs low	high	704	395	0.6258	0.6237	-0.0021	-0.0106	0.0063	0.2887	0.5059
+proliferation-high vs low	low	704	348	0.6379	0.6365	-0.0014	-0.0086	0.0055	0.3961	0.5059
+proliferation-high vs low	high	704	439	0.5883	0.602	0.0137	-0.0035	0.0318	0.3961	0.5059
+ECM-high vs low	low	704	398	0.6331	0.637	0.004	-0.0044	0.0122	0.9771	0.9771
+ECM-high vs low	high	704	389	0.6297	0.6288	-0.001	-0.0073	0.0056	0.9771	0.9771
+stage III-IV vs I-II	low	1282	693	0.6063	0.6047	-0.0016	-0.0079	0.0049	0.0152	0.076
+stage III-IV vs I-II	high	126	94	0.5836	0.6255	0.0419	0.0008	0.0845	0.0152	0.076
+grade 3 vs 1-2	low	678	351	0.6133	0.6129	-0.0004	-0.0128	0.0116	0.4047	0.5059
+grade 3 vs 1-2	high	730	436	0.6033	0.6092	0.006	-0.0097	0.0224	0.4047	0.5059

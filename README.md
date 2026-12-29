@@ -62,6 +62,7 @@ Raw data are downloaded by `scripts/01_fetch_data.py`; nothing restricted is red
 | 09 | `09_figures.py` | manuscript figures |
 | 10 | `10_decision_curve.py` | decision-curve net benefit at 5 years (METABRIC) and for ICB response |
 | 11 | `11_functional_variance.py` | share of functional-readout variance explained by niche type (within-sample, permutation test) |
+| 12 | `12_conditional_value.py` | prespecified boundary conditions: incremental value within immune, proliferation, ECM, stage and grade strata |
 
 Each step writes a run log and a JSON summary to `results/logs/`; the numbers in the manuscript are taken from `results/tables/`.
 

@@ -1,0 +1,7 @@
+cohort	n	responders	auc_score	stratum	interaction_p
+GSE91061	54	14	0.4929	inflamed	0.8468
+GSE91061	55	9	0.3986	non-inflamed	0.8468
+GSE78220	14	8	0.4167	inflamed	0.8643
+GSE78220	14	7	0.6735	non-inflamed	0.8643
+GSE135222	13	6	0.6429	inflamed	0.8427
+GSE135222	14	2	0.2917	non-inflamed	0.8427
