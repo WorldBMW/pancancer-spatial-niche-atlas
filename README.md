@@ -60,6 +60,7 @@ Raw data are downloaded by `scripts/01_fetch_data.py`; nothing restricted is red
 | 07 | `07_tnbc_deepdive.py` | niche enrichment in TNBC versus other samples |
 | 08 | `08_survival_response.py` | 21-gene score, LASSO-Cox, incremental value, ICB response |
 | 09 | `09_figures.py` | manuscript figures |
+| 10 | `10_decision_curve.py` | decision-curve net benefit at 5 years (METABRIC) and for ICB response |
 
 Each step writes a run log and a JSON summary to `results/logs/`; the numbers in the manuscript are taken from `results/tables/`.
 
