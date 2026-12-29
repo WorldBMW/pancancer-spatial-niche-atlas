@@ -1,0 +1,17 @@
+{
+  "title": "pancancer-spatial-niche-atlas: conserved tumour microenvironment niches across Visium, CosMx and Xenium",
+  "description": "Analysis code, configuration and result tables for a three-cancer cross-dataset study of tumour microenvironment niche conservation across spatial transcriptomics platforms, including the niche atlas, four null models, ligand-receptor scoring, the 21-gene niche-derived score and ICB response evaluation.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {"name": "Bai, Mingwei", "affiliation": "Jimei Technology Group Co., Ltd., Shenyang, China"},
+    {"name": "Sun, Jian", "affiliation": "The Fourth Hospital of China Medical University, Shenyang, China"},
+    {"name": "Ni, Zhiping", "affiliation": "Jimei Technology Group Co., Ltd., Shenyang, China"},
+    {"name": "Li, Yanqi", "affiliation": "The Fourth Hospital of China Medical University, Shenyang, China"}
+  ],
+  "keywords": ["spatial transcriptomics", "tumour microenvironment", "niche", "deconvolution", "pan-cancer", "prognosis", "immune checkpoint blockade"],
+  "related_identifiers": [
+    {"relation": "isSupplementTo", "identifier": "https://github.com/WorldBMW/pancancer-spatial-niche-atlas", "scheme": "url"}
+  ]
+}
