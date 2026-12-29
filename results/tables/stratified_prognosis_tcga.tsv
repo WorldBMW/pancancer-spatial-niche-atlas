@@ -1,0 +1,14 @@
+metric	value
+pooled_C_index	0.6124527129671788
+stratified_C_index_event_weighted	0.5673363425342404
+n_cancers_stratified	12.0
+cox_strata_cancer_score_HR	5.912947459029606
+cox_strata_cancer_score_p	8.681665464825684e-07
+baseline_strata_cancer_C	0.5
+plus_immune_purity_C	0.4846490014936107
+plus_immune_purity_score_C	0.6073293305134871
+delta_C_over_immune_purity	0.12268032901987647
+score_HR_adj_cancer_immune_purity	5.986473312236445
+score_HR_adj_lower	2.9135779192621594
+score_HR_adj_upper	12.300293217212069
+score_p_adj	1.1125569954688259e-06

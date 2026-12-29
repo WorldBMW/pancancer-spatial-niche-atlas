@@ -1,0 +1,7 @@
+niche_type	n_cancers	dominant_state	dominant_fraction	observed_cosine	null_median	null_q95	null_sd	pct_null_below_observed	exceeds_null_q95
+NT1	3	Fibro_ECM	0.2198	0.8497	0.7261	0.8234	0.0655	0.9853	True
+NT2	3	Malignant	0.4671	0.9814	0.9374	0.9619	0.0186	1.0	True
+NT3	3	Fibro_ECM	0.4386	0.9778	0.9241	0.9539	0.0222	1.0	True
+NT4	3	Malignant	0.6338	0.9951	0.9821	0.9892	0.0056	1.0	True
+NT5	3	Fibro_ECM	0.7252	0.9865	0.9921	0.9953	0.0025	0.0321	False
+NT6	2	Malignant	0.8603	0.9994	0.9986	0.9994	0.0006	0.9603	True

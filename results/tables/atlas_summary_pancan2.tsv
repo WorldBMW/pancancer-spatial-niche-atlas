@@ -1,0 +1,3 @@
+cancer	n_cells	n_lineages	top_lineage	n_states	top_state	top_state_fraction	effective_states
+PAAD	2994	9	Epithelial	17	Malignant	0.260187040748163	10.654106799284584
+SKCM	2679	9	T_NK	17	Myeloid_SPP1	0.17282568122433745	10.954396731123389

@@ -1,0 +1,7 @@
+niche_type	n_cancers	n_samples	n_niches	mean_cosine	min_cosine	mean_jaccard	dominant_cancer	dominant_cancer_fraction	cancer_entropy	top_states	archetype	archetype_similarity	mean_effective_states
+NT6	2	6	14	0.9133077902901856	0.9133077902901856	0.125	LUAD	0.9285714285714286	0.37123232664087563	Fibro_ECM;Malignant;Myeloid_SPP1;Fibro_Myo	Stroma_excluded	0.838775643168031	6.011607036063735
+NT3	2	5	17	0.818905091336385	0.818905091336385	0.25	LUAD	0.5882352941176471	0.9774178175281716	Fibro_ECM;Pericyte;B_Plasma;CD4_T;Fibro_Myo	Stroma_excluded	0.7271803106446929	9.24149007650531
+NT1	1	20	122				LUAD	1.0	-0.0	Fibro_Myo;Fibro_ECM;Malignant;Pericyte;Myeloid_SPP1	Stroma_excluded	0.8155684097887969	12.775327750645271
+NT2	1	11	11				LUAD	1.0	-0.0	B_Plasma;Fibro_ECM;Fibro_Myo;Myeloid_SPP1;Malignant	TLS_like	0.5992827704975141	11.982385972476795
+NT4	1	7	9				LUAD	1.0	-0.0	Myeloid_SPP1;Malignant;Fibro_ECM;Fibro_Myo	Myeloid_suppressive	0.693169459081477	9.304041197995526
+NT5	1	10	27				LUAD	1.0	-0.0	Malignant;Fibro_ECM;Fibro_Myo;Epithelial_Normal;Myeloid_SPP1	Tumor_core	0.7965567322598582	8.391845373896603

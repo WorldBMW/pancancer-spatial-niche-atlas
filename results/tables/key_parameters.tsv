@@ -1,0 +1,50 @@
+item	value	source
+Random seed	0	configs/params.yaml random.seed
+Python package — scanpy	1.9.8	environment
+Python package — anndata	0.9.2	environment
+Python package — harmonypy	0.0.9	environment
+Python package — leidenalg	0.9.1	environment
+Python package — scipy	1.10.1	environment
+Python package — scikit-learn	1.3.2	environment
+Python package — statsmodels	0.14.1	environment
+Python package — lifelines	0.27.8	environment
+Python package — pandas	2.0.3	environment
+Python package — numpy	1.24.4	environment
+Single-cell QC — min_counts	500	configs/params.yaml qc.min_counts
+Single-cell QC — max_counts	50000	configs/params.yaml qc.max_counts
+Single-cell QC — min_genes	200	configs/params.yaml qc.min_genes
+Single-cell QC — max_pct_mito	20	configs/params.yaml qc.max_pct_mito
+Single-cell QC — min_cells	10	configs/params.yaml qc.min_cells
+Single-cell QC — doublet score	scrublet, threshold 0.25	configs/params.yaml qc
+Normalization — target_sum	10000	configs/params.yaml preprocessing
+Highly variable genes — n_top_genes	3000	configs/params.yaml preprocessing
+Dimensionality reduction — n_pcs	30	configs/params.yaml
+Batch correction — method	Harmony; batch_key=cancer; max_iter_harmony=20	configs/params.yaml integration
+Single-cell clustering — n_neighbors	15	configs/params.yaml singlecell.clustering
+Single-cell clustering — Leiden resolution	0.8	configs/params.yaml singlecell.clustering
+Reference atlas filter — min_cells_per_cancer	200	configs/params.yaml annotation
+Reference atlas filter — min_cancer_per_state	1	configs/params.yaml annotation
+Reference atlas filter — min_samples_per_archetype	20	configs/params.yaml annotation
+Spatial deconvolution — method	non-negative least squares (NNLS; scipy.optimize.nnls)	Methods 2.2
+Spatial deconvolution — n_markers_per_state	50	configs/params.yaml
+Spatial deconvolution — min_common_genes	20	configs/params.yaml
+Spatial clustering (niche) — method	Leiden per sample; resolution tuned to ~8 domains (n_domains=8)	configs/params.yaml / Methods 2.2
+Niche filter — min_spots_per_domain	50	configs/params.yaml niche.min_spots_per_domain
+Niche filter — min_samples_per_type	2	configs/params.yaml niche.min_samples_per_type
+Meta-clustering — n_niche_types	6	configs/params.yaml niche
+Meta-clustering — n_pcs / n_neighbors	30 / 30	configs/params.yaml
+Conservation test — permutations (main analysis)	10000	Methods 2.4
+Conservation test — permutations (LOO robustness rounds)	5000	Methods 2.4
+Conservation test — bootstrap for effect-size CI	2000	Methods 2.4
+Conservation test — null model	row-sampling (null_mode=rows); cancer-label permutation reported as reference	Methods 2.4
+Randomized-expression null — N randomizations	20	Methods 2.4
+Bulk scoring — formula	per-gene z-score across cohort, weighted by LASSO coefficient, summed	Methods 2.2
+Bulk scoring — max missing gene fraction	0.2	configs/params.yaml response
+LASSO-Cox — penalty	0.001	configs/params.yaml response
+LASSO-Cox — cross-validation folds	5	configs/params.yaml response
+Survival — bootstrap for C-index / AUC	1000	configs/params.yaml response.n_bootstrap
+Differential gene selection — logfc / padj	0.25 / 0.05	configs/params.yaml
+Differential gene selection — top_n	100	configs/params.yaml
+Gene symbol mapping — source	mygene.info (latest); query date recorded in run logs	Methods 2.2
+Ligand-receptor — database	CellChatDB (human); CellChat (Jin et al. 2021)	Methods 2.2
+ICB response — criteria	RECIST-based per original cohort; labels from original published supplementaries, Han et al. (2023) as cross-check	Methods 2.1

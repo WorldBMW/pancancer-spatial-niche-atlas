@@ -1,0 +1,18 @@
+test	metric	value	meta
+1_within_cancer_z	raw_score_pooled_C	0.6124527129671788	
+1_within_cancer_z	raw_score_stratified_C_eventweighted	0.5673363425342404	
+1_within_cancer_z	z_within_pooled_C	0.5631890928123711	
+1_within_cancer_z	z_within_stratified_C_eventweighted	0.5673363425342404	
+2_cancer_predictability	macro_OvR_AUC_score_only	0.6782026863774046	
+2_cancer_predictability	frac_score_variance_explained_by_cancer	0.4291118958343119	
+3_PH	unstratified_HR	11.958066285723183	
+3_PH	unstratified_p	1.9362936260682927e-21	
+3_PH	unstratified_model_C	0.6124527129671788	
+3_PH	Schoenfeld_score_p	0.2633027010463187	
+3_PH	Schoenfeld_global_maxp	0.2633027010463187	
+3_PH	stratified_cancer_HR	5.912947459029606	
+3_PH	stratified_cancer_p	8.681665464825684e-07	
+3_PH	stratified_cancer_model_C	0.5681899412815931	
+	analyzable_samples	870.0	n
+	events	512.0	n
+	n_cancers	12.0	n

@@ -1,0 +1,30 @@
+dataset	role	cancer	status	n_files	size	dir	detail
+GSE176078_brca_scrna	scrna	BRCA	present	2	532.9MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE176078_brca_scrna	
+GSE131907_luad_scrna	scrna	LUAD	present	3	391.6MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE131907_luad_scrna	
+GSE149614_lihc_scrna	scrna	LIHC	present	3	158.2MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE149614_lihc_scrna	
+GSE144735_coad_scrna	scrna	COAD	present	3	54.2MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE144735_coad_scrna	
+GSE134520_stad_scrna	scrna	STAD	present	15	167.0MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE134520_stad_scrna	
+GSE115978_skcm_scrna	scrna	SKCM	present	3	49.2MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE115978_skcm_scrna	
+GSE154600_ov_scrna	scrna	OV	present	17	449.1MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE154600_ov_scrna	
+GSE154778_paad_scrna	scrna	PAAD	present	3	143.2MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE154778_paad_scrna	
+GSE159115_kirc_scrna	scrna	KIRC	present	17	230.8MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE159115_kirc_scrna	
+GSE160269_esca_scrna	scrna	ESCA	present	3	216.0MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE160269_esca_scrna	
+GSE141445_prad_scrna	scrna	PRAD	present	4	1.5GB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE141445_prad_scrna	
+GSE131928_gbm_scrna	scrna	GBM	present	5	1.2GB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE131928_gbm_scrna	
+GSE103322_hnsc_scrna	scrna	HNSC	present	2	86.0MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE103322_hnsc_scrna	
+GSE145137_blca_scrna	scrna	BLCA	present	4	83.5MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE145137_blca_scrna	
+10x_visium_breast_blockA	spatial_visium	BRCA	missing	0	0B	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\10x_visium_breast_blockA	
+GSE352711_visium_tnbc	spatial_visium	BRCA	present	54	1.1GB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE352711_visium_tnbc	
+GSE210616_visium_tnbc_large	spatial_visium_large	BRCA	missing	0	0B	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE210616_visium_tnbc_large	
+GSE346380_cosmx_luad	spatial_cosmx	LUAD	present	4	24.9MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE346380_cosmx_luad	
+GSE348495_cosmx_crc	spatial_cosmx	COAD	ok	3	95.6MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE348495_cosmx_crc	2 files
+10x_xenium_breast_rep1	spatial_xenium	BRCA	present	3	56.8MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\10x_xenium_breast_rep1	
+TCGA_PANCAN_expr	bulk_training	PANCAN	present	1391	5.5GB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\TCGA_PANCAN_expr	
+TCGA_PANCAN_clinical	bulk_clinical	PANCAN	present	2	649.5KB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\TCGA_PANCAN_clinical	
+METABRIC	bulk_validation	BRCA	present	3	1.9MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\METABRIC	
+GSE135222_icb	icb	LUAD	present	4	1.6MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE135222_icb	
+GSE91061_icb	icb	SKCM	present	4	3.4MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE91061_icb	
+GSE115821_icb	icb	SKCM	missing	0	0B	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE115821_icb	
+GSE78220_icb	icb	SKCM	present	4	6.8MB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE78220_icb	
+GSE126044_icb	icb	LUAD	present	4	549.4KB	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\GSE126044_icb	
+IMvigor210_icb	icb_optional	BLCA	missing	0	0B	G:\GynecologyStudy\route2_pancancer_spatial_atlas\data\raw\IMvigor210_icb	

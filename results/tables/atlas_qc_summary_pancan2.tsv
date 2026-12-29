@@ -1,0 +1,3 @@
+stage	n_cells	median_genes	median_counts
+before_qc	6000	2625.5	6475.5
+after_qc	5673	2513.0	4553.0

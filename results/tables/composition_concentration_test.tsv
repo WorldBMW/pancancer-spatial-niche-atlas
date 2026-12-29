@@ -1,0 +1,7 @@
+niche_type	n_cancers	dominant_state	max_fraction	HHI	cos_authoritative	cos_after_removing_dominant	delta_drop
+NT1	3	Fibro_ECM	0.22	0.154	0.8497	0.8008	0.0489
+NT2	3	Malignant	0.467	0.253	0.9814	0.9014	0.0799
+NT3	3	Fibro_ECM	0.439	0.31	0.9778	0.9691	0.0087
+NT4	3	Malignant	0.634	0.417	0.9951	0.8813	0.1138
+NT5	3	Fibro_ECM	0.725	0.543	0.9865	0.6794	0.307
+NT6	2	Malignant	0.86	0.743	0.9994	0.9077	0.0917

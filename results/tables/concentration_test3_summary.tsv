@@ -1,0 +1,6 @@
+metric	value
+mean_matched_cosine_18state	0.9010371006798296
+max_matched_triplet_cosine_18state	0.9969863668298867
+mean_matched_cosine_16collapsed_sanity	0.9165504092192963
+max_matched_triplet_cosine_16collapsed_sanity	0.998517450207962
+authoritative_mean_per_type_16state	0.9649551139586084

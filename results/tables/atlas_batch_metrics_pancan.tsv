@@ -1,0 +1,2 @@
+method	note	same_batch_nn_fraction	expected_baseline	lisi_entropy_mean	ilisi_normalized	n_batches	n_cells	kbet_acceptance_rate	kbet_chi2_mean
+harmony	harmonypy ok	0.5353181335429856	0.08275747920718335	1.0480515616865482	0.397131032329389	14	120835	0.0	287.0381871176494

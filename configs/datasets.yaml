@@ -1,0 +1,371 @@
+# 路线2 泛癌空间生态位图谱 · 公开数据集清单
+# 全部记录均在 2026-12-26 用本项目 Downloader 逐个核验（GEO suppl 目录列表 / HTTP HEAD / GDC API / cBioPortal API），
+# verified 字段为当次核验的真实返回结果（文件名 + 体积 或 HTTP 状态 + 字节数），未核验通过的数据集不写入本清单。
+#
+# 字段约定
+#   id        唯一标识，落盘目录名
+#   role      scrna(单细胞发现) / spatial_*（空间，按平台）/
+#             bulk_training(GDC 泛癌表达) / bulk_clinical(GDC 泛癌临床) /
+#             bulk_validation(外部验证) / icb(免疫治疗响应) / icb_optional / manual
+#   cancer    统一癌种缩写（BRCA/LUAD/...），跨癌种比较的分组键
+#   platform  scrna / visium / cosmx / xenium / bulk_rnaseq / clinical
+#   source    geo | geo_matrix | gdc | gdc_clinical | cbioportal_api | url | manual
+#   include   GEO 补充文件正则（source=geo）
+#   max_mb    单文件体积上限，避免误拉几十 GB 的 RAW.tar
+version: 1
+project: "路线2 泛癌空间生态位图谱（TNBC 重点拆解）"
+updated: "2026-12-26"
+
+cancers:
+  - {id: BRCA, name: "乳腺浸润癌（含 TNBC 重点）", tnbc_focus: true}
+  - {id: LUAD, name: "肺腺癌"}
+  - {id: LIHC, name: "肝细胞癌"}
+  - {id: COAD, name: "结直肠癌"}
+  - {id: STAD, name: "胃癌"}
+  - {id: SKCM, name: "黑色素瘤"}
+  - {id: OV, name: "高级别浆液性卵巢癌"}
+  - {id: PAAD, name: "胰腺癌"}
+  - {id: KIRC, name: "肾透明细胞癌"}
+  - {id: ESCA, name: "食管鳞癌"}
+  - {id: PRAD, name: "前列腺癌"}
+  - {id: GBM, name: "胶质母细胞瘤"}
+  - {id: HNSC, name: "头颈鳞癌"}
+  - {id: BLCA, name: "尿路上皮癌"}
+
+datasets:
+  # ---------------------------------------------------------------- 泛癌单细胞发现队列（14 癌种）
+  - id: GSE176078_brca_scrna
+    role: scrna
+    cancer: BRCA
+    platform: scrna
+    source: geo
+    accession: GSE176078
+    include: "scRNASeq\\.tar\\.gz"
+    max_mb: 600
+    notes: "Wu et al. 2021 乳腺癌单细胞+空间图谱（26 样本，含 TNBC 亚群），未富集全细胞矩阵"
+    verified: "2026-12-26 suppl: GSE176078_Wu_etal_2021_BRCA_scRNASeq.tar.gz 533M; RAW.tar 532M; bulk raw counts 5.3M"
+
+  - id: GSE131907_luad_scrna
+    role: scrna
+    cancer: LUAD
+    platform: scrna
+    source: geo
+    accession: GSE131907
+    include: "raw_UMI_matrix\\.txt\\.gz|cell_annotation"
+    max_mb: 450
+    notes: "Kim et al. 2020 肺腺癌 58 样本图谱；取 raw UMI（390M）与官方细胞注释（1.8M），normalized 矩阵 2.9G 不下载"
+    verified: "2026-12-26 suppl: Lung_Cancer_raw_UMI_matrix.txt.gz 390M; cell_annotation.txt.gz 1.8M; normalized_log2TPM 2.9G（不下载）"
+
+  - id: GSE149614_lihc_scrna
+    role: scrna
+    cancer: LIHC
+    platform: scrna
+    source: geo
+    accession: GSE149614
+    include: "count\\.txt\\.gz|metadata"
+    max_mb: 200
+    notes: "原发+转移性肝细胞癌单细胞图谱（21 样本）；counts 158M + 细胞 metadata"
+    verified: "2026-12-26 suppl: HCC.scRNAseq.S71915.count.txt.gz 158M; metadata.updated 478K; normalized 1.2G（不下载）"
+
+  - id: GSE144735_coad_scrna
+    role: scrna
+    cancer: COAD
+    platform: scrna
+    source: geo
+    accession: GSE144735
+    include: "raw_UMI_count|annotation"
+    max_mb: 300
+    notes: "结直肠癌 6 例 10x 单细胞（含配对癌旁）；raw UMI 54M + 官方注释 190K"
+    verified: "2026-12-26 suppl: raw_UMI_count_matrix 54M; annotation.txt.gz 190K; natural_log_TPM 256M（不下载）"
+
+  - id: GSE134520_stad_scrna
+    role: scrna
+    cancer: STAD
+    platform: scrna
+    source: geo
+    accession: GSE134520
+    include: "GSE134520_RAW\\.tar$"
+    max_mb: 120
+    notes: "胃癌癌前病变与早期胃癌单细胞图谱（13 样本），RAW.tar 内含 10x 三件套"
+    verified: "2026-12-26 suppl: GSE134520_RAW.tar 83M; filelist.txt 1.0K"
+
+  - id: GSE115978_skcm_scrna
+    role: scrna
+    cancer: SKCM
+    platform: scrna
+    source: geo
+    accession: GSE115978
+    include: "counts\\.csv\\.gz|cell\\.annotations"
+    max_mb: 100
+    notes: "黑色素瘤单细胞（Sade-Feldman 2018，含免疫治疗队列），体积小、注释齐全，作为首个跑通队列"
+    verified: "2026-12-26 suppl: counts.csv.gz 49M; cell.annotations.csv.gz 99K; tpm.csv.gz 227M（不下载）"
+
+  - id: GSE154600_ov_scrna
+    role: scrna
+    cancer: OV
+    platform: scrna
+    source: geo
+    accession: GSE154600
+    include: "GSE154600_RAW\\.tar$"
+    max_mb: 300
+    notes: "高级别浆液性卵巢癌多组学单细胞（5 样本）"
+    verified: "2026-12-26 suppl: GSE154600_RAW.tar 225M; filelist.txt 1.1K"
+
+  - id: GSE154778_paad_scrna
+    role: scrna
+    cancer: PAAD
+    platform: scrna
+    source: geo
+    accession: GSE154778
+    include: "dgeMtx\\.csv\\.gz|GSE154778_RAW\\.tar$"
+    max_mb: 200
+    notes: "胰腺癌原发灶与转移灶单细胞（16 样本）；dgeMtx 29M 为可直接读的表达矩阵"
+    verified: "2026-12-26 suppl: dgeMtx.csv.gz 29M; RAW.tar 114M; filelist.txt 3.2K"
+
+  - id: GSE159115_kirc_scrna
+    role: scrna
+    cancer: KIRC
+    platform: scrna
+    source: geo
+    accession: GSE159115
+    include: "GSE159115_RAW\\.tar$|ccRCC_anno"
+    max_mb: 200
+    notes: "肾细胞癌单细胞（14 样本，ccRCC/chRCC/正常三套官方注释）"
+    verified: "2026-12-26 suppl: RAW.tar 115M; ccRCC_anno.csv.gz 906K; normal_anno 271K"
+
+  - id: GSE160269_esca_scrna
+    role: scrna
+    cancer: ESCA
+    platform: scrna
+    source: geo
+    accession: GSE160269
+    include: "CD45pos_UMIs|CD45pos_cells"
+    max_mb: 400
+    notes: "食管鳞癌 128 样本单细胞图谱；取 CD45+ 免疫细胞 UMI（215M）以控制体积"
+    verified: "2026-12-26 suppl: CD45pos_UMIs.txt.gz 215M; CD45pos_cells 595K; CD45neg_UMIs 269M（可选）"
+
+  - id: GSE141445_prad_scrna
+    role: scrna
+    cancer: PRAD
+    platform: scrna
+    source: geo
+    accession: GSE141445
+    include: "GSE141445_RAW\\.tar$"
+    max_mb: 800
+    notes: "前列腺癌进展相关单细胞（多区域取样，RAW.tar 内含各区域矩阵）"
+    verified: "2026-12-26 suppl: GSE141445_RAW.tar 757M; filelist.txt 235B"
+
+  - id: GSE131928_gbm_scrna
+    role: scrna
+    cancer: GBM
+    platform: scrna
+    source: geo
+    accession: GSE131928
+    include: "GSE131928_RAW\\.tar$|single_cells_tumor_name"
+    max_mb: 700
+    notes: "成人/儿童 IDH 野生型胶质母细胞瘤单细胞（Smart-seq2，638M）"
+    verified: "2026-12-26 suppl: GSE131928_RAW.tar 638M; 细胞名注释 xlsx 828K"
+
+  - id: GSE103322_hnsc_scrna
+    role: scrna
+    cancer: HNSC
+    platform: scrna
+    source: geo
+    accession: GSE103322
+    include: "HNSCC_all_data\\.txt\\.gz"
+    max_mb: 120
+    notes: "头颈鳞癌单细胞（Puram 2017，5901 个细胞，含恶性/非恶性标签）"
+    verified: "2026-12-26 suppl: HNSCC_all_data.txt.gz 86M"
+
+  - id: GSE145137_blca_scrna
+    role: scrna
+    cancer: BLCA
+    platform: scrna
+    source: geo
+    accession: GSE145137
+    include: "GSE145137_RAW\\.tar$|QC_Celltype"
+    max_mb: 100
+    notes: "化疗耐药肌层浸润性尿路上皮癌单细胞（3 样本 + 官方细胞类型表）"
+    verified: "2026-12-26 suppl: RAW.tar 42M; QC_Celltype_Information.xlsx 190K"
+
+  # ---------------------------------------------------------------- 空间转录组（Visium / CosMx / Xenium）
+  - id: 10x_visium_breast_blockA
+    role: spatial_visium
+    cancer: BRCA
+    platform: visium
+    source: url
+    max_mb: 120
+    files:
+      - "https://cf.10xgenomics.com/samples/spatial-exp/1.1.0/V1_Breast_Cancer_Block_A_Section_1/V1_Breast_Cancer_Block_A_Section_1_filtered_feature_bc_matrix.tar.gz"
+      - "https://cf.10xgenomics.com/samples/spatial-exp/1.1.0/V1_Breast_Cancer_Block_A_Section_1/V1_Breast_Cancer_Block_A_Section_1_spatial.tar.gz"
+    notes: "10x 官方公开 Visium 乳腺癌切片，体积小且含 spatial 坐标，用于 Visium 流程与生态位流程的首跑"
+    verified: "2026-12-26 HTTP 200: filtered_feature_bc_matrix 74.0MB + spatial 9.5MB"
+
+  - id: GSE352711_visium_tnbc
+    role: spatial_visium
+    cancer: BRCA
+    platform: visium
+    source: geo
+    accession: GSE352711
+    include: "GSE352711_RAW\\.tar$"
+    exclude: "hires_image|lowres_image"
+    max_mb: 700
+    with_series_matrix: true
+    notes: "TNBC 新辅助化疗前后 Visium（14 样本，含配对），TNBC 重点拆解的主力空间队列"
+    verified: "2026-12-26 suppl: GSE352711_RAW.tar 558M; hires/lowres png 共 12 个（已用 exclude 过滤）"
+
+  - id: GSE210616_visium_tnbc_large
+    role: spatial_visium_large
+    cancer: BRCA
+    platform: visium
+    source: geo
+    accession: GSE210616
+    include: "GSE210616_RAW\\.tar$"
+    max_mb: 36000
+    notes: "43 例 TNBC Visium 大队列；RAW.tar 35G，需磁盘与带宽就绪后显式 --dataset 启用"
+    verified: "2026-12-26 suppl: GSE210616_RAW.tar 35G"
+
+  - id: GSE346380_cosmx_luad
+    role: spatial_cosmx
+    cancer: LUAD
+    platform: cosmx
+    source: geo
+    accession: GSE346380
+    include: "exprMat|metadata|fov_positions"
+    exclude: "transcripts|polygons"
+    max_mb: 60
+    notes: "NanoString CosMx SMI 肺腺癌与正常肺（6 样本 1000-plex）；exprMat + metadata 含细胞坐标与 CellType"
+    verified: "2026-12-26 suppl: exprMat.csv.gz 22M; metadata.csv.gz 2.7M; fov_positions 554B; polygons 7.4M / transcripts 272M（不下载）"
+
+  - id: GSE348495_cosmx_crc
+    role: spatial_cosmx
+    cancer: COAD
+    platform: cosmx
+    source: geo
+    accession: GSE348495
+    include: "exprMat|metadata"
+    exclude: "transcripts|polygons"
+    max_mb: 120
+    notes: "CosMx SMI 结直肠癌（17 样本），作为第二个 CosMx 癌种用于跨癌种平台一致性检查"
+    verified: "2026-12-26 suppl: Colorectal_cancer_exprMat.csv.gz 85M; metadata.csv.gz 11M; tx_file 1.3G（不下载）"
+
+  - id: 10x_xenium_breast_rep1
+    role: spatial_xenium
+    cancer: BRCA
+    platform: xenium
+    source: url
+    max_mb: 120
+    files:
+      - "https://cf.10xgenomics.com/samples/xenium/1.0.1/Xenium_FFPE_Human_Breast_Cancer_Rep1/Xenium_FFPE_Human_Breast_Cancer_Rep1_cell_feature_matrix.tar.gz"
+      - "https://cf.10xgenomics.com/samples/xenium/1.0.1/Xenium_FFPE_Human_Breast_Cancer_Rep1/Xenium_FFPE_Human_Breast_Cancer_Rep1_cells.csv.gz"
+    notes: "10x 官方 Xenium 人乳腺癌 FFPE（313 基因 panel）；只取 cell_feature_matrix + cells.csv（含 x/y_centroid），outs.zip 9.4GB 不下载"
+    verified: "2026-12-26 HTTP 200: cell_feature_matrix.tar.gz 49.2MB（实测为未压缩 tar，扩展名带 .gz）+ cells.csv.gz 7.6MB（outs.zip 9404.3MB 未下载）"
+
+  # ---------------------------------------------------------------- 泛癌 bulk 训练（GDC 项目列表循环）
+  - id: TCGA_PANCAN_expr
+    role: bulk_training
+    cancer: PANCAN
+    platform: bulk_rnaseq
+    source: gdc
+    projects: ["TCGA-BRCA", "TCGA-LUAD", "TCGA-LIHC", "TCGA-COAD", "TCGA-STAD", "TCGA-SKCM",
+               "TCGA-OV", "TCGA-PAAD", "TCGA-KIRC", "TCGA-PRAD", "TCGA-ESCA", "TCGA-GBM",
+               "TCGA-HNSC", "TCGA-BLCA"]
+    max_files_per_project: 200
+    max_mb: 20
+    notes: "GDC STAR-Counts（tpm_unstranded），按项目循环下载并合并为泛癌训练矩阵；max_files_per_project 控制规模"
+    verified: "2026-12-26 GDC API STAR-Counts 文件数/总体积: BRCA 1231/4981MB, LUAD 601/2429MB, LIHC 424/1705MB, COAD 524/2110MB, STAD 448/1816MB, SKCM 473/1910MB, OV 434/1759MB, PAAD 183/740MB, KIRC 614/2484MB, PRAD 554/2240MB, ESCA 198/804MB, GBM 391/1580MB, HNSC 566/2284MB, BLCA 431/1739MB"
+
+  - id: TCGA_PANCAN_clinical
+    role: bulk_clinical
+    cancer: PANCAN
+    platform: clinical
+    source: gdc_clinical
+    projects: ["TCGA-BRCA", "TCGA-LUAD", "TCGA-LIHC", "TCGA-COAD", "TCGA-STAD", "TCGA-SKCM",
+               "TCGA-OV", "TCGA-PAAD", "TCGA-KIRC", "TCGA-PRAD", "TCGA-ESCA", "TCGA-GBM",
+               "TCGA-HNSC", "TCGA-BLCA"]
+    notes: "GDC /cases 病例级临床（OS 时间/状态、分期、分级、年龄、组织学），按项目合并并保留 cohort 列"
+    verified: "2026-12-26 GDC /cases 逐项目可用；33 个 TCGA 项目在 GDC 注册（BRCA 1098 例 … CHOL 51 例）"
+
+  # ---------------------------------------------------------------- 外部验证（TNBC 重点）
+  - id: METABRIC
+    role: bulk_validation
+    cancer: BRCA
+    platform: bulk_rnaseq
+    source: cbioportal_api
+    accession: brca_metabric
+    profile: brca_metabric_mrna
+    sample_list: brca_metabric_all
+    clinical_attrs: ["OS_MONTHS", "OS_STATUS", "GRADE", "TUMOR_STAGE"]
+    genes: []          # 留空表示由脚本按生态位特征集自动填充
+    notes: "cBioPortal METABRIC mRNA + OS/分期/分级；用于 TNBC 亚组的独立预后验证"
+    verified: "2026-12-26 cBioPortal API: study OK allSampleCount=2509，profile brca_metabric_mrna 存在"
+
+  # ---------------------------------------------------------------- 免疫治疗响应队列
+  - id: GSE135222_icb
+    role: icb
+    cancer: LUAD
+    platform: bulk_rnaseq
+    source: geo
+    accession: GSE135222
+    include: "GEO_RNA-seq_omicslab_exp"
+    max_mb: 20
+    with_series_matrix: true
+    notes: "抗 PD-1/PD-L1 肺癌队列（27 样本）；核验发现 series matrix 仅含元数据、无表达表，也无响应标签，需人工放置 data/raw/GSE135222_icb/*labels*.tsv（两列：样本 id、0/1）"
+    verified: "2026-12-26 suppl: GEO_RNA-seq_omicslab_exp.txt.gz 1.6M；series matrix 200，27 样本但无表达表与 response 字段"
+
+  - id: GSE91061_icb
+    role: icb
+    cancer: SKCM
+    platform: bulk_rnaseq
+    source: geo
+    accession: GSE91061
+    include: "hg19KnownGene\\.raw\\.csv\\.gz"
+    max_mb: 40
+    with_series_matrix: true
+    notes: "黑色素瘤 nivolumab 治疗前后队列（BMS-038，109 样本）；series matrix 只记录 Pre/On 访视，响应标签需人工放置 *labels*.tsv"
+    verified: "2026-12-26 suppl: raw counts 3.4M / fpkm 16M / rld 18M；series matrix 200（无表达表，无 response 字段）"
+
+  - id: GSE115821_icb
+    role: icb
+    cancer: SKCM
+    platform: bulk_rnaseq
+    source: geo
+    accession: GSE115821
+    include: "MGH_counts"
+    max_mb: 30
+    with_series_matrix: false
+    notes: "黑色素瘤 pembrolizumab 队列（Riaz 2017）；该系列无 series matrix（已核验 404），响应标签需另放 *labels*.tsv"
+    verified: "2026-12-26 suppl: MGH_counts.csv.gz 5.8M；matrix/GSE115821_series_matrix.txt.gz HTTP 404"
+
+  - id: GSE78220_icb
+    role: icb
+    cancer: SKCM
+    platform: bulk_rnaseq
+    source: geo
+    accession: GSE78220
+    include: "PatientFPKM"
+    max_mb: 20
+    with_series_matrix: true
+    notes: "黑色素瘤 pembrolizumab 队列（Hugo 2016）；suppl 为 xlsx FPKM（已支持直接读取），响应标签需人工放置 *labels*.tsv"
+    verified: "2026-12-26 suppl: PatientFPKM.xlsx 6.8M；series matrix 200（28 样本，characteristics 只有 patient id，无 response 字段）"
+
+  - id: GSE126044_icb
+    role: icb
+    cancer: LUAD
+    platform: bulk_rnaseq
+    source: geo
+    accession: GSE126044
+    include: "counts\\.txt\\.gz"
+    max_mb: 20
+    with_series_matrix: true
+    notes: "NSCLC 抗 PD-1 队列（Cho 2020，16 样本）；series matrix 只记录 tissue，响应标签需人工放置 *labels*.tsv"
+    verified: "2026-12-26 suppl: counts.txt.gz 547K；series matrix 200（无表达表，无 response 字段）"
+
+  - id: IMvigor210_icb
+    role: icb_optional
+    cancer: BLCA
+    platform: bulk_rnaseq
+    source: manual
+    accession: IMvigor210
+    notes: "尿路上皮癌 atezolizumab 队列；需从 IMvigor210CoreBiologies（EGAS00001005013）人工导出 tsv 后放入 data/raw/IMvigor210_icb/"
+    verified: "需人工获取（未纳入自动下载，脚本检测到则纳入）"

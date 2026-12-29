@@ -1,0 +1,8 @@
+niche_type	archetype	dominant_states	top_frac	mapped_Li_2026_niches	match_strength	notes
+NT6	Tumor_core	Malignant	0.870	Niche_1 (MLCP_Tumor; tumor-cell aggregation, minimal TME infiltration)	strong	Pure malignant, immune-cold; closest single Li niche
+NT4	Tumor_core	Malignant; Fibro_ECM	0.661; 0.117	Niche_1 (MLCP_Tumor) + Niche_3 (MLCP_Fibro; tumor + fibroblasts)	partial	Malignant-dominant with minor fibroblast admixture
+NT2	Tumor_core	Malignant; Fibro_ECM; B_Plasma; Pericyte	0.496; 0.119; 0.097; 0.056	Niche_3 (MLCP_Fibro) + Niche_12 (plasma-cell)	partial	Tumor core with plasma-cell and pericyte infiltration
+NT5	Stroma_excluded	Fibro_ECM; Malignant	0.753; 0.127	Niche_8 (SLCP_Fibro; fibroblast-dominant stroma)	strong	Nearly pure fibroblast-ECM stroma
+NT3	Stroma_excluded	Fibro_ECM; Malignant	0.456; 0.373	Niche_3 (MLCP_Fibro; tumor + fibroblasts)	partial	Fibroblast-rich with malignant admixture; tumor-stroma interface
+NT1	mixed	Fibro_ECM; B_Plasma; Malignant; Myeloid_APC; Fibro_Inflam	0.248; 0.217; 0.179; 0.103; 0.059	Niche_4 (tumor + macrophage), Niche_5/6 (immune-infiltrated tumor), Niche_11 (macrophage + immune), Niche_12 (plasma-cell)	weak / blend	Compositionally heterogeneous; blends several Li immune niches, consistent with its weak cross-cancer conservation
+—	—	—	—	Niche_2 (tumor + endothelial), Niche_7 (vascular), Niche_13 (TLS-like: B + cDC + CD4/CD8 T), Niche_9 (mesenchymal + immune), Niche_10 (macrophage + stroma)	not separately resolved	Our 16-state reference contains no endothelial state and merges dendritic-cell subsets into Myeloid_APC; constraining meta-clustering to 6 types (for 3-cancer sample size) further merges these into broader archetypes

@@ -1,0 +1,161 @@
+# 路线2 分析参数（所有脚本从这里取阈值，禁止在代码里硬编码）
+project:
+  name: "泛癌空间生态位图谱（TNBC 重点拆解）"
+  seed: 0
+  n_jobs: 4
+
+paths:
+  raw: "data/raw"
+  interim: "data/interim"
+  processed: "data/processed"
+  reference: "data/reference"
+  results: "results"
+
+download:
+  retries: 3
+  timeout: 120
+  chunk_kb: 1024
+  gdc_projects:            # 泛癌 bulk 训练/验证的 TCGA 项目（01 按列表循环下载）
+    - TCGA-BRCA
+    - TCGA-LUAD
+    - TCGA-LIHC
+    - TCGA-COAD
+    - TCGA-STAD
+    - TCGA-SKCM
+    - TCGA-OV
+    - TCGA-PAAD
+    - TCGA-KIRC
+    - TCGA-PRAD
+    - TCGA-ESCA
+    - TCGA-GBM
+    - TCGA-HNSC
+    - TCGA-BLCA
+
+singlecell:
+  qc:
+    min_genes: 200
+    max_genes: 6000
+    min_counts: 500
+    max_pct_mt: 20
+    min_cells: 3
+  normalization:
+    target_sum: 10000
+    n_top_genes: 2000
+  integration:
+    method: harmony          # harmony | scvi | pca | none
+    batch_key: cancer        # 跨癌种整合的批次键
+    n_pcs: 30
+  clustering:
+    resolution: 0.8
+    n_neighbors: 15
+    n_pcs: 30
+  batch_check:
+    n_neighbors: 30
+  subsample:
+    max_cells_per_cancer: 20000
+
+atlas:
+  min_cells_per_cancer: 200
+  min_genes_overlap: 500
+  pseudobulk_min_cells: 20
+
+annotation:
+  min_marker_genes: 3
+  ctrl_size: 50
+  min_lineage_margin: 0.05
+  states:                    # 统一细胞状态（跨癌种共用同一套名字）
+    - Malignant
+    - Epithelial_Normal
+    - CD8_T
+    - CD8_Exhausted
+    - CD4_T
+    - Treg
+    - NK
+    - B_Plasma
+    - Myeloid_SPP1
+    - Myeloid_APC
+    - Mast
+    - Fibro_Myo
+    - Fibro_Inflam
+    - Fibro_ECM
+    - Endothelial
+    - Pericyte
+    - Proliferating
+
+spatial:
+  deconvolution:
+    method: nnls              # nnls | marker（无需单细胞参考）
+    n_markers_per_state: 50
+    min_common_genes: 20
+  domains:
+    n_domains: 8
+    n_pcs: 15
+    smooth_rounds: 2
+    k: 6
+  platform:
+    visium_spot_neighbors: 6
+    xenium_k: 10
+    cosmx_k: 10
+    min_cells_per_sample: 100
+
+niche:
+  k: 6
+  n_clusters: 8
+  n_perm: 200
+  max_perm_cells: 20000
+  min_state_fraction: 0.05
+  min_samples: 2
+  min_cells_per_sample: 100
+
+crosscancer:
+  n_niche_types: 6
+  min_cancers: 2
+  min_state_fraction: 0.05
+  top_states: 5
+  n_perm: 500
+  fdr_cutoff: 0.1
+  min_cosine_conserved: 0.6
+  min_samples_per_type: 2
+
+conservation:
+  weights:                   # 保守度评分权重（自动归一化）
+    cancer_coverage: 0.4
+    composition_similarity: 0.4
+    sample_replication: 0.2
+  conserved_score_cutoff: 0.6
+  specific_score_cutoff: 0.6
+  max_specific_coverage: 0.25  # 出现癌种比例低于此值视为癌种特异候选
+  bootstrap: 500
+
+communication:
+  n_perm: 200
+  min_cells_per_state: 20
+  fdr_cutoff: 0.1
+  min_abs_log2_ratio: 0.5
+  min_cancers_for_conserved: 2
+
+signature:
+  min_expression: 0.1
+  max_missing_fraction: 0.2
+  min_std: 0.05
+  max_features: 60
+  cox_p_cutoff: 0.05
+  lasso_penalizers: [0.001, 0.01, 0.05, 0.1, 0.2]
+  cv_folds: 5
+  min_samples: 60
+
+survival:
+  time_unit: months
+  horizons: [12, 36, 60]
+  high_low: median
+  covariates: [age, stage, grade]
+  min_samples_per_cancer: 30
+
+response:
+  group_by: median
+  compare_baselines: [TIL_score, immune_score, TMB]
+  n_bootstrap: 1000
+
+report:
+  dpi: 300
+  fig_format: [png, pdf]

@@ -1,0 +1,8 @@
+analysis	model	C_index	delta_CI_lo	delta_CI_hi	HR	p
+univariate	22-gene score	0.5246711999188074				
+univariate	stage	0.6109689080195578				
+univariate	grade	0.5666652239064375				
+univariate	proliferation (MKI67/CCNB1/BIRC5)	0.5768568324149418				
+univariate	T-cell inflamed (CD8A/CCL5/CXCL9/CXCL10/NKG7)	0.504074553888587				
+clinical_model	stage + grade	0.6315782403897243				
+full_model	stage + grade + score	0.6332095544557411	-0.0036830542483793694	0.006933364909428477	1.2041609943894247	0.3526404658637944

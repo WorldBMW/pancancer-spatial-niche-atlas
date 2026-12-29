@@ -1,0 +1,5 @@
+dataset	platform	cancer	raw_spots_loaded	platform_atlas	retained_spots_in_atlas	retention_pct	qc_thresholds
+10x_xenium_breast_rep1	Xenium	BRCA	167780	xenium	20000	11.9	max20k/sample; min100/sample; deconv min_genes>=20; Visium=10x tissue-filtered matrix
+GSE346380_cosmx_luad	CosMx	LUAD	32715	cosmx	32715	100.0	max20k/sample; min100/sample; deconv min_genes>=20; Visium=10x tissue-filtered matrix
+GSE348495_cosmx_crc	CosMx	COAD	131228	cosmx	131228	100.0	max20k/sample; min100/sample; deconv min_genes>=20; Visium=10x tissue-filtered matrix
+GSE352711_visium_tnbc	Visium	BRCA	111910	visium	111910	100.0	max20k/sample; min100/sample; deconv min_genes>=20; Visium=10x tissue-filtered matrix

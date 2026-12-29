@@ -1,0 +1,8 @@
+archetype	definition
+TLS_like	B_Plasma=1.0;CD4_T=0.8;CD8_T=0.6;Fibro_Inflam=0.5;Myeloid_APC=0.4
+Immune_infiltrated	CD8_T=1.0;CD4_T=0.6;Myeloid_APC=0.5;CD8_Exhausted=0.4
+Myeloid_suppressive	Myeloid_SPP1=1.0;Treg=0.6;CD8_Exhausted=0.6;Fibro_ECM=0.3
+Stroma_excluded	Fibro_ECM=1.0;Fibro_Myo=0.8;Malignant=0.6
+Vascular_perivascular	Endothelial=1.0;Pericyte=0.8;Fibro_Myo=0.3
+Tumor_core	Malignant=1.0;Proliferating=0.6
+Normal_epithelium	Epithelial_Normal=1.0;Fibro_Myo=0.2
