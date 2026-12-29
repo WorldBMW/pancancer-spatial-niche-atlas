@@ -1,0 +1,21 @@
+level	readout	platform	n	n_samples	r2_within_sample	null_median	p_permutation
+gene expression (spots)	CD8 effector	all	295853	97	0.0048	0.0	0.001
+gene expression (spots)	CD8 effector	cosmx	163943	89	0.0004	0.0	0.001
+gene expression (spots)	CD8 effector	visium	111910	7	0.0126	0.0	0.001
+gene expression (spots)	IFN-gamma response	all	275853	96	0.0033	0.0	0.001
+gene expression (spots)	IFN-gamma response	cosmx	163943	89	0.0009	0.0	0.001
+gene expression (spots)	IFN-gamma response	visium	111910	7	0.0082	0.0	0.001
+gene expression (spots)	TGF-beta/myofibroblast	all	275853	96	0.0663	0.0	0.001
+gene expression (spots)	TGF-beta/myofibroblast	cosmx	163943	89	0.0905	0.0	0.001
+gene expression (spots)	TGF-beta/myofibroblast	visium	111910	7	0.0888	0.0	0.001
+gene expression (niche means)	CD8 effector	all	776	97	0.0665	0.0045	0.001
+gene expression (niche means)	CD8 effector	cosmx	712	89	0.0615	0.0051	0.001
+gene expression (niche means)	CD8 effector	visium	56	7	0.272	0.066	0.009
+gene expression (niche means)	IFN-gamma response	all	768	96	0.0896	0.0046	0.001
+gene expression (niche means)	IFN-gamma response	cosmx	712	89	0.0886	0.0051	0.001
+gene expression (niche means)	IFN-gamma response	visium	56	7	0.1693	0.066	0.0619
+gene expression (niche means)	TGF-beta/myofibroblast	all	768	96	0.4374	0.0049	0.001
+gene expression (niche means)	TGF-beta/myofibroblast	cosmx	712	89	0.4632	0.0052	0.001
+gene expression (niche means)	TGF-beta/myofibroblast	visium	56	7	0.6782	0.0671	0.001
+composition (niches)	CD8 fraction (composition)	all	776	97	0.1264	0.0048	0.001
+composition (niches)	Myofibroblast fraction (composition)	all	776	97	0.5163	0.0046	0.001

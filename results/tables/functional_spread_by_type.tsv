@@ -1,0 +1,19 @@
+readout	niche_type	n	mean	sd	p10	p90	p90_p10_ratio
+CD8 effector	NT1	55336	0.0792	0.7262	-0.2357	0.8764	nan
+CD8 effector	NT2	59948	-0.0288	0.5608	-0.2977	0.6266	nan
+CD8 effector	NT3	15691	-0.0421	0.5531	-0.2399	-0.1419	nan
+CD8 effector	NT4	43770	-0.009	0.5693	-0.2564	0.5289	nan
+CD8 effector	NT5	40797	-0.0505	0.5389	-0.2253	-0.094	nan
+CD8 effector	NT6	80311	0.0057	0.5754	-0.2381	0.8068	nan
+IFN-gamma response	NT1	51739	0.0545	0.6438	-0.2113	0.818	nan
+IFN-gamma response	NT2	43545	-0.0159	0.5077	-0.2699	0.6411	nan
+IFN-gamma response	NT3	15691	-0.0511	0.4725	-0.2277	0.4708	nan
+IFN-gamma response	NT4	43770	-0.0151	0.4862	-0.2354	0.5612	nan
+IFN-gamma response	NT5	40797	-0.0391	0.5076	-0.2131	0.4427	nan
+IFN-gamma response	NT6	80311	0.0115	0.5054	-0.2414	0.7303	nan
+TGF-beta/myofibroblast	NT1	51739	-0.0395	0.549	-0.4752	0.6087	nan
+TGF-beta/myofibroblast	NT2	43545	-0.059	0.4979	-0.4261	0.6395	nan
+TGF-beta/myofibroblast	NT3	15691	0.1863	0.712	-0.4834	1.2189	nan
+TGF-beta/myofibroblast	NT4	43770	-0.0413	0.5282	-0.4553	0.6862	nan
+TGF-beta/myofibroblast	NT5	40797	0.3289	0.6908	-0.4535	1.2953	nan
+TGF-beta/myofibroblast	NT6	80311	-0.1235	0.4449	-0.474	0.4808	nan
